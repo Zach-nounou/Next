@@ -1,63 +1,75 @@
 import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+export default function Home({ isActive = true }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-zinc-100 via-zinc-200 to-zinc-300 dark:from-black dark:via-zinc-900 dark:to-zinc-800 px-6">
+      <main className="w-full max-w-4xl rounded-2xl bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl shadow-2xl border border-zinc-200 dark:border-zinc-800 p-12 flex flex-col items-center text-center gap-8">
+        {/* Profile Imag
+        e */}
+        <div className="relative w-32 h-32">
+          {/* Image container with border and padding */}
+          <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-white/20 shadow-lg p-1">
+            <Image
+              src="/portfolio.jpg"
+              alt="Zakaria"
+              fill
+              className="object-cover rounded-full"
+            />
+          </div>
+
+          {/* Notification style dot */}
+          <span className="absolute bottom-2 right-2 w-6 h-6 bg-green-500 border-4 border-white rounded-full animate-pulse"></span>
+        </div>{" "}
+        {/* Intro */}
+        <div className="flex flex-col gap-4">
+          <h1 className="text-4xl font-bold tracking-tight text-zinc-900 dark:text-white">
+            Hi, I'm Zakaria 👋
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-xl">
+            I'm a{" "}
+            <span className="font-semibold text-zinc-900 dark:text-white">
+              Fullstack Developer
+            </span>{" "}
+            who builds modern web applications using React, Node.js, and
+            TypeScript. I enjoy creating fast, scalable, and user-friendly
+            digital experiences.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        {/* Buttons */}
+        <div className="flex flex-col sm:flex-row gap-4">
+          <Link
+            href="/projects"
+            className="px-6 py-3 rounded-xl text-white bg-gradient-to-r from-blue-500 to-purple-600 shadow-lg hover:shadow-xl hover:scale-105 transition"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            View My Projects 🚀
+          </Link>
+
+          <Link
+            href="/contact"
+            className="px-6 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
           >
-            Documentation
-          </a>
+            Contact Me
+          </Link>
+        </div>
+        {/* Tech Stack */}
+        <div className="flex gap-3 flex-wrap justify-center mt-4 text-sm">
+          <span className="px-3 py-1 rounded-md bg-zinc-200 dark:bg-zinc-800">
+            React
+          </span>
+          <span className="px-3 py-1 rounded-md bg-zinc-200 dark:bg-zinc-800">
+            Next.js
+          </span>
+          <span className="px-3 py-1 rounded-md bg-zinc-200 dark:bg-zinc-800">
+            Node.js
+          </span>
+          <span className="px-3 py-1 rounded-md bg-zinc-200 dark:bg-zinc-800">
+            TypeScript
+          </span>
+          <span className="px-3 py-1 rounded-md bg-zinc-200 dark:bg-zinc-800">
+            Tailwind
+          </span>
         </div>
       </main>
     </div>
